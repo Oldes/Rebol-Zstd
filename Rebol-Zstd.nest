@@ -42,7 +42,18 @@ target-x86: [
 	set SISKIN_INSTALL_PREFIX: "$SISKIN_INSTALL/$INSTALL_SUFFIX/x86"
 	#if macOS?   [ fail "It is not possible to make 32bit build on macos" ]
 	#if Posix?   [
-		set CMAKE_ARCH: "-DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32"
+		;; -m32 only affects the C/CXX compile flags; it does NOT change
+		;; CMAKE_SYSTEM_PROCESSOR, which zstd/lib/CMakeLists.txt uses to
+		;; decide whether to build/link huf_decompress_amd64.S. Left at
+		;; its native "x86_64" value, that file still gets built (and
+		;; linked as a 64bit object) into this supposedly-32bit library,
+		;; which fails at link time with an architecture mismatch.
+		;; Overriding it here makes CMake's own check see a 32bit target.
+		set CMAKE_ARCH: [
+			"-DCMAKE_C_FLAGS=-m32"
+			"-DCMAKE_CXX_FLAGS=-m32"
+			"-DCMAKE_SYSTEM_PROCESSOR=i686"
+		]
 	]
 	#if Windows? [
 		flags: "-arch x86_64"
