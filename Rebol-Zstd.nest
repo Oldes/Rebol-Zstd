@@ -195,28 +195,28 @@ eggs: [
 	"Cmake Zstd shared - arm64"[ name: %cmake-zstd-shared-arm64 :link-shared :target-arm64 :cmake-build ]
 
 	"Rebol Zstd static extension: x86" [
-		name: %zstd-x86
+		name: %zstd-x86.rebx
 		:link-static :target-x86 :r3-extension
 	]
 	"Rebol Zstd static extension: x64" [
-		name: %zstd-x64
+		name: %zstd-x64.rebx
 		:link-static :target-x64 :r3-extension
 	]
 	"Rebol Zstd static extension: arm64" [
-		name: %zstd-arm64
+		name: %zstd-arm64.rebx
 		:link-static :target-arm64 :r3-extension
 	]
 
 	"Rebol Zstd shared extension: x86" [
-		name: %zstd-shared-x86
+		name: %zstd-shared-x86.rebx
 		:link-shared :target-x86 :r3-extension
 	]
 	"Rebol Zstd shared extension: x64" [
-		name: %zstd-shared-x64
+		name: %zstd-shared-x64.rebx
 		:link-shared :target-x64 :r3-extension
 	]
 	"Rebol Zstd shared extension: arm64" [
-		name: %zstd-shared-arm64
+		name: %zstd-shared-arm64.rebx
 		:link-shared :target-arm64 :r3-extension
 	]
 ]
