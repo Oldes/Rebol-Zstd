@@ -24,16 +24,9 @@ steps: [
 	test/shared %ci-test.r3 "--shared" skip [windows-arm64 linux-x86]
 
 	upload %*.rebx* skip windows
-	upload/as "unsigned" %*.rebx only windows id @upload-unsigned
-	uses "Sign with SignPath" "signpath/github-action-submit-signing-request@v2" [
-		api-token:                   "${{ secrets.SIGNPATH_API_TOKEN }}"
-		organization-id:             "${{ vars.SIGNPATH_ORGANIZATION_ID }}"
-		project-slug:                "${{ vars.SIGNPATH_PROJECT_SLUG }}"
+	upload/as "unsigned" %*.rebx only windows
+	sign [
 		signing-policy-slug:         "test-signing"
 		artifact-configuration-slug: "windows-rebx"
-		github-artifact-id:          "${{ steps.upload-unsigned.outputs.artifact-id }}"
-		wait-for-completion:         true
-		output-artifact-directory:   "./signed"
-	] only windows if "github.event_name != 'pull_request'"
-	upload/as "signed" %./signed/*.rebx only windows if "github.event_name != 'pull_request'"
+	] only windows
 ]

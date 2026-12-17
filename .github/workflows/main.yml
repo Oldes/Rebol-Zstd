@@ -29,6 +29,8 @@ on:
 jobs:
   windows:
     runs-on: windows-2022
+    outputs:
+      artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
     steps:
     - name: Checkout repository
       uses: actions/checkout@v5
@@ -124,21 +126,24 @@ jobs:
         name: Rebol-Zstd CI-unsigned-${{github.run_id}}-windows
         path: build/*.rebx
 
+  windows-sign:
+    needs: windows
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
     - name: Sign with SignPath
-      if: github.event_name != 'pull_request'
       uses: signpath/github-action-submit-signing-request@v2
       with:
         api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
         organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
         project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+        wait-for-completion: true
         signing-policy-slug: test-signing
         artifact-configuration-slug: windows-rebx
-        github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
-        wait-for-completion: true
+        github-artifact-id: ${{ needs.windows.outputs.artifact-id }}
         output-artifact-directory: ./signed
 
-    - if: github.event_name != 'pull_request'
-      uses: actions/upload-artifact@v6
+    - uses: actions/upload-artifact@v6
       with:
         name: Rebol-Zstd CI-signed-${{github.run_id}}-windows
         path: ./signed/*.rebx
