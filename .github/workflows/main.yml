@@ -125,6 +125,7 @@ jobs:
       with:
         name: Rebol-Zstd CI-unsigned-${{github.run_id}}-windows
         path: build/*.rebx
+        overwrite: true
 
   windows-sign:
     needs: windows
@@ -147,6 +148,7 @@ jobs:
       with:
         name: Rebol-Zstd CI-signed-${{github.run_id}}-windows
         path: ./signed/*.rebx
+        overwrite: true
 
   linux:
     runs-on: ubuntu-latest
@@ -214,6 +216,7 @@ jobs:
       with:
         name: Rebol-Zstd CI-${{github.run_id}}-linux
         path: build/*.rebx*
+        overwrite: true
 
   macos:
     if: github.event_name == 'workflow_dispatch' || github.run_attempt > 1
@@ -293,4 +296,5 @@ jobs:
       with:
         name: Rebol-Zstd CI-${{github.run_id}}-macos
         path: build/*.rebx*
+        overwrite: true
 
